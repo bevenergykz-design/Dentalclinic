@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Phone, Menu, X } from 'lucide-react';
+import { Phone, Menu, X, Globe } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import logo from '../assets/logo.png';
 import { TEAL, BG, WHITE, NAVY, MUTED } from '../brand';
 
@@ -16,6 +17,7 @@ const NAV = [
 ];
 
 const Header = ({ onBookClick }) => {
+    const { t, i18n } = useTranslation();
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
 
@@ -41,10 +43,10 @@ const Header = ({ onBookClick }) => {
                 <div className="container" style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     {/* Logo */}
                     <a href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                        <img src={logo} alt="My Dental Company" style={{ height: 40, objectFit: 'contain' }} />
+                        <img src={logo} alt={t("My Dental Company")} style={{ height: 40, objectFit: 'contain' }} />
                         <div className="header-title" style={{ borderLeft: `1px solid rgba(27,107,104,0.12)`, paddingLeft: '0.6rem' }}>
-                            <p style={{ fontWeight: 800, fontSize: '0.9rem', color: TEAL, lineHeight: 1.1 }}>My Dental Company</p>
-                            <p style={{ fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: MUTED }}>Стоматологическая клиника</p>
+                            <p style={{ fontWeight: 800, fontSize: '0.9rem', color: TEAL, lineHeight: 1.1 }}>{t("My Dental Company")}</p>
+                            <p style={{ fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: MUTED }}>{t("Стоматологическая клиника")}</p>
                         </div>
                     </a>
 
@@ -55,7 +57,7 @@ const Header = ({ onBookClick }) => {
                                 style={{ fontWeight: 700, fontSize: '0.82rem', color: NAVY, textDecoration: 'none', transition: 'color 0.2s' }}
                                 onMouseEnter={e => { e.currentTarget.style.color = TEAL; }}
                                 onMouseLeave={e => { e.currentTarget.style.color = NAVY; }}>
-                                {l.label}
+                                {t(l.label)}
                             </a>
                         ))}
                     </nav>
@@ -73,8 +75,26 @@ const Header = ({ onBookClick }) => {
                         }}
                             onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; }}
                             onMouseLeave={e => { e.currentTarget.style.transform = ''; }}>
-                            Записаться
+                            {t("Записаться")}
                         </button>
+
+                        {/* Desktop Language Switcher */}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', position: 'relative' }}>
+                            <Globe size={18} style={{ color: NAVY }} />
+                            <select
+                                value={i18n.language}
+                                onChange={(e) => i18n.changeLanguage(e.target.value)}
+                                style={{
+                                    appearance: 'none', background: 'transparent', border: 'none',
+                                    color: NAVY, fontWeight: 800, fontSize: '0.85rem', cursor: 'pointer',
+                                    paddingRight: '0.5rem', outline: 'none', textTransform: 'uppercase'
+                                }}
+                            >
+                                <option value="ru">RU</option>
+                                <option value="kz">KZ</option>
+                                <option value="en">EN</option>
+                            </select>
+                        </div>
                     </div>
 
                     {/* Mobile toggle */}
@@ -113,7 +133,7 @@ const Header = ({ onBookClick }) => {
                             }}
                             onMouseEnter={e => { e.currentTarget.style.color = TEAL; }}
                             onMouseLeave={e => { e.currentTarget.style.color = NAVY; }}>
-                            {l.label}
+                            {t(l.label)}
                         </a>
                     ))}
                 </div>
@@ -132,8 +152,29 @@ const Header = ({ onBookClick }) => {
                             padding: '1rem 2rem', borderRadius: 999, border: 'none', cursor: 'pointer',
                             marginTop: '0.5rem', boxShadow: `0 8px 30px rgba(27,107,104,0.25)`,
                         }}>
-                        Записаться на приём
+                        {t("Записаться на приём")}
                     </button>
+
+                    {/* Mobile Language Switcher */}
+                    <div style={{
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
+                        marginTop: '1rem', padding: '0.5rem', border: `1px solid ${MUTED}`, borderRadius: 999,
+                    }}>
+                        <Globe size={20} style={{ color: TEAL }} />
+                        <select
+                            value={i18n.language}
+                            onChange={(e) => i18n.changeLanguage(e.target.value)}
+                            style={{
+                                appearance: 'none', background: 'transparent', border: 'none',
+                                color: NAVY, fontWeight: 800, fontSize: '1rem', cursor: 'pointer',
+                                outline: 'none', textTransform: 'uppercase'
+                            }}
+                        >
+                            <option value="ru">Русский</option>
+                            <option value="kz">Қазақша</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </>

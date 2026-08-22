@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Calendar, Clock, ArrowRight } from 'lucide-react';
-import { TEAL, TEAL_LT, BG, WHITE, NAVY, MUTED } from '../brand';
+import { ChevronDown, Calendar, Clock } from 'lucide-react';
+import { TEAL, BG, WHITE, NAVY, MUTED } from '../brand';
+import { useTranslation } from 'react-i18next';
 
 const articles = [
     {
@@ -98,16 +99,17 @@ const articles = [
 ];
 
 const SEOArticles = () => {
+    const { t } = useTranslation();
     const [openIds, setOpenIds] = useState([]);
 
     return (
         <section id="blog" style={{ background: BG, padding: '5rem 0' }}>
             <div className="container">
                 <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-                    <span style={{ display: 'inline-block', background: `${TEAL}15`, color: TEAL, fontSize: '0.68rem', fontWeight: 900, letterSpacing: '0.14em', textTransform: 'uppercase', padding: '0.4rem 1.1rem', borderRadius: 999, marginBottom: '0.75rem' }}>База знаний</span>
-                    <h2 style={{ fontWeight: 900, color: NAVY, fontSize: 'clamp(1.8rem,5vw,3rem)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>Полезные статьи</h2>
+                    <span style={{ display: 'inline-block', background: `${TEAL}15`, color: TEAL, fontSize: '0.68rem', fontWeight: 900, letterSpacing: '0.14em', textTransform: 'uppercase', padding: '0.4rem 1.1rem', borderRadius: 999, marginBottom: '0.75rem' }}>{t("База знаний")}</span>
+                    <h2 style={{ fontWeight: 900, color: NAVY, fontSize: 'clamp(1.8rem,5vw,3rem)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>{t("Полезные статьи")}</h2>
                     <p style={{ color: MUTED, maxWidth: 480, margin: '0.75rem auto 0', fontSize: '0.95rem' }}>
-                        Подготовили подробные ответы на самые частые вопросы пациентов.
+                        {t("Подготовили подробные ответы на самые частые вопросы пациентов.")}
                     </p>
                 </div>
 
@@ -134,7 +136,7 @@ const SEOArticles = () => {
                                 >
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
                                         <span style={{ fontSize: '0.62rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', background: `${TEAL}14`, color: TEAL, padding: '0.2rem 0.65rem', borderRadius: 999 }}>
-                                            {a.tag}
+                                            {t(a.tag)}
                                         </span>
                                         <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.72rem', color: MUTED, fontWeight: 600 }}>
                                             <Calendar size={12} /> {a.date}
@@ -146,7 +148,7 @@ const SEOArticles = () => {
 
                                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
                                         <h3 itemProp="headline" style={{ fontWeight: 800, fontSize: 'clamp(1rem,2.5vw,1.2rem)', color: NAVY, lineHeight: 1.35, margin: 0 }}>
-                                            {a.title}
+                                            {t(a.title)}
                                         </h3>
                                         <span style={{ transform: isOpen ? 'rotate(180deg)' : '', transition: 'transform 0.3s', flexShrink: 0 }}>
                                             <ChevronDown size={22} style={{ color: TEAL }} />
@@ -154,7 +156,7 @@ const SEOArticles = () => {
                                     </div>
 
                                     <p itemProp="description" style={{ fontSize: '0.88rem', color: MUTED, lineHeight: 1.6, margin: 0 }}>
-                                        {a.excerpt}
+                                        {t(a.excerpt)}
                                     </p>
                                 </button>
 
@@ -170,7 +172,7 @@ const SEOArticles = () => {
                                         >
                                             <div itemProp="articleBody"
                                                 style={{ padding: '0 1.75rem 2rem', fontSize: '0.92rem', lineHeight: 1.8, color: NAVY }}
-                                                dangerouslySetInnerHTML={{ __html: a.content }}
+                                                dangerouslySetInnerHTML={{ __html: t(a.content) }}
                                             />
                                             <style>{`
                         [itemprop="articleBody"] h3 {

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, User, Phone, Stethoscope } from 'lucide-react';
 import { TEAL, TEAL_LT, BG, WHITE, NAVY, MUTED } from '../brand';
+import { useTranslation } from 'react-i18next';
 
 const SVCS = [
     'Имплантация зубов', 'Протезирование (коронки, виниры)', 'Лечение каналов под микроскопом',
@@ -10,6 +11,7 @@ const SVCS = [
 ];
 
 const BookingModal = ({ isOpen, onClose }) => {
+    const { t } = useTranslation();
     const [form, setForm] = useState({ name: '', phone: '', service: SVCS[0] });
     const [sent, setSent] = useState(false);
 
@@ -40,8 +42,8 @@ const BookingModal = ({ isOpen, onClose }) => {
 
                         <div style={{ background: TEAL, padding: '2rem 2rem 1.75rem', textAlign: 'center', position: 'relative' }}>
                             <button onClick={onClose} style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.4)', lineHeight: 0 }}><X size={26} /></button>
-                            <p style={{ fontSize: '0.62rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.14em', color: TEAL_LT, marginBottom: '0.4rem' }}>Бесплатная консультация</p>
-                            <h2 style={{ fontWeight: 900, fontSize: '1.6rem', color: WHITE }}>Запись на приём</h2>
+                            <p style={{ fontSize: '0.62rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.14em', color: TEAL_LT, marginBottom: '0.4rem' }}>{t("Бесплатная консультация")}</p>
+                            <h2 style={{ fontWeight: 900, fontSize: '1.6rem', color: WHITE }}>{t("Запись на приём")}</h2>
                         </div>
 
                         {!sent ? (
@@ -51,22 +53,22 @@ const BookingModal = ({ isOpen, onClose }) => {
                                     { key: 'phone', icon: Phone, label: 'Телефон *', type: 'tel', placeholder: '+7 (___) ___-__-__' },
                                 ].map(({ key, icon: Ic, label, type, placeholder }) => (
                                     <div key={key}>
-                                        <label style={{ fontSize: '0.62rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', color: MUTED, display: 'block', marginBottom: '0.35rem' }}>{label}</label>
+                                        <label style={{ fontSize: '0.62rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', color: MUTED, display: 'block', marginBottom: '0.35rem' }}>{t(label)}</label>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', background: BG, padding: '0.75rem 1rem', borderRadius: '0.75rem', border: `1.5px solid ${TEAL}15` }}>
                                             <Ic size={16} style={{ color: TEAL, flexShrink: 0 }} />
-                                            <input type={type} required placeholder={placeholder} value={form[key]}
+                                            <input type={type} required placeholder={t(placeholder)} value={form[key]}
                                                 onChange={e => setForm({ ...form, [key]: e.target.value })}
                                                 style={{ background: 'transparent', border: 'none', outline: 'none', flex: 1, fontWeight: 600, fontSize: '0.88rem', color: NAVY, fontFamily: 'inherit' }} />
                                         </div>
                                     </div>
                                 ))}
                                 <div>
-                                    <label style={{ fontSize: '0.62rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', color: MUTED, display: 'block', marginBottom: '0.35rem' }}>Выберите услугу</label>
+                                    <label style={{ fontSize: '0.62rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', color: MUTED, display: 'block', marginBottom: '0.35rem' }}>{t("Выберите услугу")}</label>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', background: BG, padding: '0.75rem 1rem', borderRadius: '0.75rem', border: `1.5px solid ${TEAL}15` }}>
                                         <Stethoscope size={16} style={{ color: TEAL, flexShrink: 0 }} />
                                         <select value={form.service} onChange={e => setForm({ ...form, service: e.target.value })}
                                             style={{ background: 'transparent', border: 'none', outline: 'none', flex: 1, fontWeight: 600, fontSize: '0.88rem', color: NAVY, fontFamily: 'inherit', appearance: 'none', cursor: 'pointer' }}>
-                                            {SVCS.map(s => <option key={s} value={s}>{s}</option>)}
+                                            {SVCS.map(s => <option key={s} value={s}>{t(s)}</option>)}
                                         </select>
                                     </div>
                                 </div>
@@ -78,16 +80,16 @@ const BookingModal = ({ isOpen, onClose }) => {
                                 }}
                                     onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; }}
                                     onMouseLeave={e => { e.currentTarget.style.transform = ''; }}>
-                                    <Send size={17} /> Перезвонить мне
+                                    <Send size={17} /> {t("Перезвонить мне")}
                                 </button>
-                                <p style={{ textAlign: 'center', fontSize: '0.65rem', color: `${MUTED}88` }}>Нажимая кнопку, вы принимаете политику конфиденциальности</p>
+                                <p style={{ textAlign: 'center', fontSize: '0.65rem', color: `${MUTED}88` }}>{t("Нажимая кнопку, вы принимаете политику конфиденциальности")}</p>
                             </form>
                         ) : (
                             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
                                 style={{ padding: '3.5rem 2rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
                                 <div style={{ width: 60, height: 60, borderRadius: '50%', background: `${TEAL}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.8rem', color: TEAL }}>✓</div>
-                                <h3 style={{ fontWeight: 900, fontSize: '1.35rem', color: NAVY }}>Заявка принята!</h3>
-                                <p style={{ color: MUTED, fontSize: '0.88rem' }}>Мы свяжемся с вами по номеру <strong style={{ color: NAVY }}>{form.phone}</strong></p>
+                                <h3 style={{ fontWeight: 900, fontSize: '1.35rem', color: NAVY }}>{t("Заявка принята!")}</h3>
+                                <p style={{ color: MUTED, fontSize: '0.88rem' }}>{t("Мы свяжемся с вами по номеру")} <strong style={{ color: NAVY }}>{form.phone}</strong></p>
                             </motion.div>
                         )}
                     </motion.div>

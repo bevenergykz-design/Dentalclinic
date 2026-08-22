@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Microscope, Activity, ShieldCheck, Sparkles, Scissors, AlignCenter, CheckCircle } from 'lucide-react';
-import { TEAL, TEAL_LT, BG, WHITE, NAVY, MUTED } from '../brand';
+import { TEAL, BG, WHITE, NAVY, MUTED } from '../brand';
+import { useTranslation } from 'react-i18next';
 
 const list = [
     { id: 'implantation', icon: ShieldCheck, title: 'Имплантация', desc: 'Пожизненное решение для отсутствующих зубов. All-on-4 и All-on-6 для полной реабилитации.', features: ['Straumann & Osstem', 'All-on-4 / All-on-6', 'Одномоментная имплантация', 'Цифровой шаблон'] },
@@ -13,6 +14,7 @@ const list = [
 ];
 
 const Services = ({ onBookClick }) => {
+    const { t } = useTranslation();
     const [active, setActive] = useState('implantation');
     const cur = list.find(s => s.id === active);
 
@@ -20,8 +22,8 @@ const Services = ({ onBookClick }) => {
         <section id="services" style={{ background: WHITE, padding: '5rem 0' }}>
             <div className="container">
                 <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-                    <span style={{ display: 'inline-block', background: `${TEAL}15`, color: TEAL, fontSize: '0.68rem', fontWeight: 900, letterSpacing: '0.14em', textTransform: 'uppercase', padding: '0.4rem 1.1rem', borderRadius: 999, marginBottom: '0.75rem' }}>Наши компетенции</span>
-                    <h2 style={{ fontWeight: 900, color: NAVY, fontSize: 'clamp(1.8rem,5vw,3rem)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>Направления лечения</h2>
+                    <span style={{ display: 'inline-block', background: `${TEAL}15`, color: TEAL, fontSize: '0.68rem', fontWeight: 900, letterSpacing: '0.14em', textTransform: 'uppercase', padding: '0.4rem 1.1rem', borderRadius: 999, marginBottom: '0.75rem' }}>{t("Наши компетенции")}</span>
+                    <h2 style={{ fontWeight: 900, color: NAVY, fontSize: 'clamp(1.8rem,5vw,3rem)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>{t("Направления лечения")}</h2>
                 </div>
 
                 {/* Tabs */}
@@ -38,7 +40,7 @@ const Services = ({ onBookClick }) => {
                                     boxShadow: isA ? `0 4px 16px ${TEAL}30` : 'none',
                                     transition: 'all 0.25s',
                                 }}>
-                                <Icon size={15} /> {s.title}
+                                <Icon size={15} /> {t(s.title)}
                             </button>
                         );
                     })}
@@ -48,13 +50,13 @@ const Services = ({ onBookClick }) => {
                 <div style={{ background: BG, borderRadius: '1.5rem', padding: 'clamp(1.5rem,4vw,2.5rem)', border: `1px solid ${TEAL}12` }}>
                     <AnimatePresence mode="wait">
                         <motion.div key={active} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.25 }}>
-                            <h3 style={{ fontWeight: 900, color: NAVY, fontSize: 'clamp(1.4rem,3vw,2rem)', marginBottom: '0.75rem' }}>{cur.title}</h3>
-                            <p style={{ color: MUTED, fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '1.5rem', maxWidth: 580 }}>{cur.desc}</p>
+                            <h3 style={{ fontWeight: 900, color: NAVY, fontSize: 'clamp(1.4rem,3vw,2rem)', marginBottom: '0.75rem' }}>{t(cur.title)}</h3>
+                            <p style={{ color: MUTED, fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '1.5rem', maxWidth: 580 }}>{t(cur.desc)}</p>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '0.6rem', marginBottom: '2rem' }}>
                                 {cur.features.map((f, i) => (
                                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', background: WHITE, padding: '0.75rem 1rem', borderRadius: '0.75rem', border: `1px solid ${TEAL}0a` }}>
                                         <CheckCircle size={15} style={{ color: TEAL, flexShrink: 0 }} />
-                                        <span style={{ fontWeight: 600, fontSize: '0.85rem', color: NAVY }}>{f}</span>
+                                        <span style={{ fontWeight: 600, fontSize: '0.85rem', color: NAVY }}>{t(f)}</span>
                                     </div>
                                 ))}
                             </div>
@@ -65,7 +67,7 @@ const Services = ({ onBookClick }) => {
                             }}
                                 onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; }}
                                 onMouseLeave={e => { e.currentTarget.style.transform = ''; }}>
-                                Записаться на консультацию
+                                {t("Записаться на консультацию")}
                             </button>
                         </motion.div>
                     </AnimatePresence>
