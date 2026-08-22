@@ -6,6 +6,7 @@ import PriceList from '../components/PriceList';
 import Doctors from '../components/Doctors';
 import SEOArticles from '../components/SEOArticles';
 import GoogleMap from '../components/Map';
+import WebsiteForSale from '../components/WebsiteForSale';
 import { TEAL, TEAL_LT, MINT, WHITE, NAVY } from '../brand';
 
 const TrustBar = () => (
@@ -66,6 +67,7 @@ const Home = ({ onBookClick }) => (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ overflowX: 'hidden', paddingTop: 72 }}>
         <Hero onBookClick={onBookClick} />
         <TrustBar />
+        <WebsiteForSale />
         <Benefits />
         <Services onBookClick={onBookClick} />
         <PriceList onBookClick={onBookClick} />

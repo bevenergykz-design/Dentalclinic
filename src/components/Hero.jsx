@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CalendarCheck, Phone, Star } from 'lucide-react';
+import { CalendarCheck, Phone, Star, Sparkles } from 'lucide-react';
 import heroImg from '../assets/dental_hero.png';
 import { TEAL, MINT, WHITE } from '../brand';
 import { useTranslation } from 'react-i18next';
@@ -31,23 +31,46 @@ const Hero = ({ onBookClick }) => {
 
             {/* Content */}
             <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-                <div style={{ maxWidth: 560 }}>
+                <div style={{ maxWidth: 580 }}>
                     <motion.div
                         initial={{ opacity: 0, y: 28 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        {/* Rating badge */}
-                        <div style={{
-                            display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
-                            background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.15)',
-                            backdropFilter: 'blur(10px)', color: WHITE,
-                            fontSize: '0.78rem', fontWeight: 700,
-                            padding: '0.4rem 1rem', borderRadius: 999, marginBottom: '1.5rem',
-                        }}>
-                            <Star size={13} fill={MINT} color={MINT} />
-                            <span style={{ color: MINT, fontWeight: 900 }}>4.9</span>
-                            — {t("более 2000 пациентов")}
+                        {/* Badges row */}
+                        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
+                            <a
+                                href="https://wa.me/77079986161?text=Здравствуйте!%20Интересует%20покупка%20сайта%20стоматологии"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{
+                                    display: 'inline-flex', alignItems: 'center', gap: '0.45rem',
+                                    background: 'linear-gradient(135deg, #F59E0B, #D97706)',
+                                    color: '#FFFFFF', fontSize: '0.78rem', fontWeight: 900,
+                                    padding: '0.4rem 1rem', borderRadius: 999, textDecoration: 'none',
+                                    boxShadow: '0 4px 16px rgba(245, 158, 11, 0.4)',
+                                    letterSpacing: '0.04em', textTransform: 'uppercase',
+                                    transition: 'transform 0.2s',
+                                }}
+                                onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.04)'; }}
+                                onMouseLeave={e => { e.currentTarget.style.transform = ''; }}
+                            >
+                                <Sparkles size={14} color="#FFF" />
+                                <span>{t("САЙТ ВЫСТАВЛЕН НА ПРОДАЖУ")}</span>
+                            </a>
+
+                            {/* Rating badge */}
+                            <div style={{
+                                display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
+                                background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)',
+                                backdropFilter: 'blur(10px)', color: WHITE,
+                                fontSize: '0.76rem', fontWeight: 700,
+                                padding: '0.4rem 0.9rem', borderRadius: 999,
+                            }}>
+                                <Star size={13} fill={MINT} color={MINT} />
+                                <span style={{ color: MINT, fontWeight: 900 }}>4.9</span>
+                                — {t("более 2000 пациентов")}
+                            </div>
                         </div>
 
                         <h1 style={{

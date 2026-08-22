@@ -8,6 +8,7 @@ const WA = 'https://wa.me/77079986161';
 const PH = '+7 (707) 998-61-61';
 
 const NAV = [
+    { label: '🏷️ Купить сайт', href: '#sale' },
     { label: 'О клинике', href: '#about' },
     { label: 'Услуги', href: '#services' },
     { label: 'Цены', href: '#prices' },
