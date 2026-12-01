@@ -100,6 +100,10 @@ const Footer = () => {
                         ))}
                     </div>
                 </div>
+
+                <p style={{ fontSize: '12px', opacity: 0.6, color: 'inherit', textAlign: 'center', margin: 0, paddingTop: '1rem' }}>
+                    {t("Разработка сайта —")} <a href="https://shebercraft.kz/" target="_blank" rel="noopener" style={{ color: 'inherit' }}>Shebercraft</a>
+                </p>
             </div>
         </footer>
     );
